@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jobguard"
+version = "1.0.0"
+description = "An educational ML prototype for detecting suspicious job postings"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "Za1ed7"}]
+dependencies = [
+  "pandas>=2.0,<3.0",
+  "scikit-learn>=1.4,<2.0",
+  "imbalanced-learn>=0.12,<1.0",
+  "joblib>=1.3,<2.0",
+]
+
+[project.optional-dependencies]
+translation = ["deep-translator>=1.11,<2.0"]
+test = ["pytest>=8.0,<10.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
